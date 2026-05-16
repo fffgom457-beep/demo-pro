@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>✨ Chance Arena | Telegram Premium Emoji ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c16;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Helvetica, sans-serif;
+            color: #ffffff;
+        }
+
+        .app {
+            max-width: 450px;
+            margin: 0 auto;
+            background: #0f111a;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        /* шапка */
+        .header {
+            padding: 16px 18px 8px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e2235;
+        }
+        .back-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: #ffb347;
+        }
+        .title-center {
+            font-weight: bold;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .close-btn {
+            font-size: 20px;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        /* контент */
+        .content {
+            padding: 20px 16px;
+        }
+
+        /* Chance карточка */
+        .chance-header {
+            background: #13172a;
+            border-radius: 28px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chance-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffd966;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* сетка игроков */
+        .players-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .player-card {
+            background: #0d1020;
+            border-radius: 24px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid #262b44;
+            transition: 0.1s;
+        }
+        .player-name {
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .player-percent {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffb347;
+        }
+
+        /* демо-блок */
+        .demo-badge {
+            background: linear-gradient(135deg, #2a2f4a, #1e2238);
+            border-radius: 30px;
+            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border: 1px solid #ffb34740;
+        }
+
+        /* Что внутри */
+        .inside-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .inside-title {
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .inside-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .value-chip {
+            background: linear-gradient(145deg, #1a1f32, #13172a);
+            padding: 12px 18px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #ffb347;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #2a2f4a;
+        }
+        .open-btn {
+            background: linear-gradient(135deg, #ffb347, #ff8c00);
+            width: 100%;
+            padding: 18px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 20px;
+            border: none;
+            color: #0b0e1a;
+            cursor: pointer;
+            transition: 0.1s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .open-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* нижнее меню */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            max-width: 450px;
+            width: 100%;
+            background: #0b0e18d9;
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 16px 24px;
+            border-top: 1px solid #262b44;
+        }
+        .nav-item {
+            text-align: center;
+            font-size: 12px;
+            color: #6b728e;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .nav-item.active {
+            color: #ffb347;
+        }
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .screen {
+            display: none;
+            padding-bottom: 80px;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        @keyframes premiumGlow {
+            0% { text-shadow: 0 0 0px #ffb347; }
+            100% { text-shadow: 0 0 8px #ffb347; }
+        }
+        .premium-glow {
+            animation: premiumGlow 1.5s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="header">
+        <span class="back-btn" id="globalBackBtn">← <tg-emoji emoji-id="5436916549701234552">🔙</tg-emoji></span>
+        <span class="title-center"><tg-emoji emoji-id="5436916549701234552">🎲</tg-emoji> Chance <tg-emoji emoji-id="5436916549701234552">✨</tg-emoji></span>
+        <span class="close-btn"><tg-emoji emoji-id="5436916549701234552">✕</tg-emoji></span>
+    </div>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div id="mainScreen" class="screen active">
+        <div class="content">
+            <div class="chance-header">
+                <span class="chance-label"><tg-emoji emoji-id="5436916549701234552">🎯</tg-emoji> Твой шанс</span>
+                <span class="chance-value">0.07 <tg-emoji emoji-id="5436916549701234552">⚡</tg-emoji></span>
+            </div>
+
+            <div class="players-grid" id="playersGrid"></div>
+
+            <div class="demo-badge">
+                <tg-emoji emoji-id="5436916549701234552">🎮</tg-emoji> Демо режим 
+                <tg-emoji emoji-id="5436916549701234552">✨</tg-emoji>
+            </div>
+
+            <div class="inside-header">
+                <span class="inside-title" id="insideTitle">
+                    <tg-emoji emoji-id="5436916549701234552">🎁</tg-emoji> Что внутри 
+                    <tg-emoji emoji-id="5436916549701234552">▼</tg-emoji>
+                </span>
+                <span style="font-size:13px; color:#8e98c3;">
+                    <tg-emoji emoji-id="5436916549701234552">🏆</tg-emoji> награды
+                </span>
+            </div>
+            <div class="inside-values" id="insideValues"></div>
+
+            <button class="open-btn" id="openDemoBtn">
+                <tg-emoji emoji-id="5436916549701234552">🔓</tg-emoji> 
+                Открыть за <span id="openPrice">20</span> 
+                <tg-emoji emoji-id="5436916549701234552">⭐</tg-emoji>
+            </button>
+        </div>
+    </div>
+
+    <!-- ИНВЕНТАРЬ С ПРЕМИУМ ЭМОДЗИ -->
+    <div id="inventoryScreen" class="screen">
+        <div class="content" style="text-align:center; padding-top:40px;">
+            <tg-emoji emoji-id="5436916549701234552">🎒</tg-emoji>
+            <div style="margin: 16px 0;">
+                <tg-emoji emoji-id="5436916549701234552">🎁</tg-emoji> 
+                <tg-emoji emoji-id="5436916549701234552">💎</tg-emoji> 
+                <tg-emoji emoji-id="5436916549701234552">🚀</tg-emoji>
+            </div>
+            <div>Инвентарь подарков</div>
+            <div style="font-size:13px; color:#8e98c3; margin-top: 8px;">
+                <tg-emoji emoji-id="5436916549701234552">⭐</tg-emoji> Открывайте подарки в демо-режиме
+            </div>
+        </div>
+    </div>
+
+    <!-- НАГРАДЫ -->
+    <div id="rewardsScreen" class="screen">
+        <div class="content" style="text-align:center; padding-top:40px;">
+            <tg-emoji emoji-id="5436916549701234552">🏅</tg-emoji>
+            <tg-emoji emoji-id="5436916549701234552">🌟</tg-emoji>
+            <tg-emoji emoji-id="5436916549701234552">🎖️</tg-emoji>
+            <div style="margin-top: 16px;">Задания и награды</div>
+            <div style="margin-top: 12px;">
+                <div>📺 Подпишитесь <tg-emoji emoji-id="5436916549701234552">✅</tg-emoji> +1⭐</div>
+                <div>👥 Пригласите друзей <tg-emoji emoji-id="5436916549701234552">🔥</tg-emoji> +5⭐</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЛИДЕРЫ -->
+    <div id="leadersScreen" class="screen">
+        <div class="content" style="text-align:center; padding-top:40px;">
+            <tg-emoji emoji-id="5436916549701234552">👑</tg-emoji>
+            <tg-emoji emoji-id="5436916549701234552">🏆</tg-emoji>
+            <tg-emoji emoji-id="5436916549701234552">⚔️</tg-emoji>
+            <div style="margin-top: 16px;">3 Days Battle</div>
+            <div class="timer" style="font-size:28px; color:#ffb347; margin:12px 0;">
+                <tg-emoji emoji-id="5436916549701234552">⏳</tg-emoji> 2д : 3ч
+            </div>
+            <div>1 WAY <tg-emoji emoji-id="5436916549701234552">🚀</tg-emoji> 56.72</div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" data-nav="main">
+            <div class="nav-icon"><tg-emoji emoji-id="5436916549701234552">🎲</tg-emoji></div>
+            <div>Ставки</div>
+        </div>
+        <div class="nav-item" data-nav="inventory">
+            <div class="nav-icon"><tg-emoji emoji-id="5436916549701234552">🎒</tg-emoji></div>
+            <div>Инвентарь</div>
+        </div>
+        <div class="nav-item" data-nav="rewards">
+            <div class="nav-icon"><tg-emoji emoji-id="5436916549701234552">🏅</tg-emoji></div>
+            <div>Награды</div>
+        </div>
+        <div class="nav-item" data-nav="leaders">
+            <div class="nav-icon"><tg-emoji emoji-id="5436916549701234552">👑</tg-emoji></div>
+            <div>Лидеры</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ИГРОКИ С ПРЕМИУМ ЭМОДЗИ
+    const playersList = [
+        { name: "Никита", percent: "78.69", emoji: "🔥" },
+        { name: "kranziff", percent: "8.18", emoji: "⚡" },
+        { name: "Илья", percent: "10.59", emoji: "💎" },
+        { name: "Басі", percent: "50", emoji: "👑" },
+        { name: "Pavel", percent: "4.8", emoji: "🎯" },
+        { name: "W.AY", percent: "10.59", emoji: "🚀" },
+        { name: "Saci", percent: "50", emoji: "✨" },
+        { name: "Баси", percent: "50", emoji: "🌟" }
+    ];
+
+    // ЧТО ВНУТРИ — ЦИФРЫ + ПРЕМИУМ ЭМОДЗИ
+    const insidePrizesMap = {
+        20: ["450 🎁", "440 💎", "400 🚀", "349 🌟"],
+        0.2: ["143.99 ⭐", "0.8 🔥", "0.8 💫", "0.5 ✨"],
+        5: ["50.98 🎖️", "35 🏆", "8.18 ⚡", "3.28 💎", "3.23 🎯"],
+        default: ["122.93 🚀", "89 💎", "74 🎁", "65 🌟", "65 🔥", "49 👑", "48.87 ✨", "18.89 ⚡", "18 💫", "17.09 🎖️", "12.99 🏆", "11 ⭐"]
+    };
+
+    let currentPrice = 20;
+    let currentPrizes = [...insidePrizesMap[20]];
+
+    function renderPlayers() {
+        const grid = document.getElementById("playersGrid");
+        if(!grid) return;
+        const unique = [];
+        const seen = new Set();
+        for(let p of playersList) {
+            if(!seen.has(p.name)) {
+                seen.add(p.name);
+                unique.push(p);
+            }
+        }
+        const displayPlayers = unique.slice(0, 8);
+        grid.innerHTML = displayPlayers.map(p => `
+            <div class="player-card">
+                <div class="player-name">
+                    <tg-emoji emoji-id="5436916549701234552">${p.emoji}</tg-emoji>
+                    ${p.name}
+                </div>
+                <div class="player-percent">${p.percent}</div>
+            </div>
+        `).join("");
+    }
+
+    function renderInsideValues() {
+        const container = document.getElementById("insideValues");
+        if(!container) return;
+        container.innerHTML = currentPrizes.map(val => `<span class="value-chip"><tg-emoji emoji-id="5436916549701234552">✨</tg-emoji> ${val}</span>`).join("");
+        document.getElementById("openPrice").innerText = currentPrice;
+    }
+
+    function setDemoVariant(priceKey) {
+        if(priceKey === 20) {
+            currentPrice = 20;
+            currentPrizes = [...insidePrizesMap[20]];
+        } else if(priceKey === 0.2) {
+            currentPrice = 0.2;
+            currentPrizes = [...insidePrizesMap[0.2]];
+        } else if(priceKey === 5) {
+            currentPrice = 5;
+            currentPrizes = [...insidePrizesMap[5]];
+        } else {
+            currentPrice = 0.07;
+            currentPrizes = [...insidePrizesMap["default"]];
+        }
+        renderInsideValues();
+    }
+
+    function openDemo() {
+        const randomPrize = currentPrizes[Math.floor(Math.random() * currentPrizes.length)];
+        const msg = `🎁✨ ДЕМО РЕЖИМ ✨🎁\n\n🔓 Открыто за ${currentPrice} ⭐\n\n📦 Выпало:\n${randomPrize}\n\n(чисто демо, ничего не списалось)`;
+        alert(msg);
+        if(window.Telegram?.WebApp) {
+            window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
+        }
+    }
+
+    // НАВИГАЦИЯ
+    const screens = {
+        main: document.getElementById('mainScreen'),
+        inventory: document.getElementById('inventoryScreen'),
+        rewards: document.getElementById('rewardsScreen'),
+        leaders: document.getElementById('leadersScreen')
+    };
+    function setActiveScreen(screenId) {
+        Object.keys(screens).forEach(id => screens[id].classList.remove('active'));
+        screens[screenId].classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+            if(item.dataset.nav === screenId) item.classList.add('active');
+        });
+    }
+    document.querySelectorAll('.nav-item').forEach(nav => {
+        nav.addEventListener('click', () => setActiveScreen(nav.dataset.nav));
+    });
+    document.getElementById("globalBackBtn")?.addEventListener("click", () => {
+        alert("🔙 Демо: назад");
+    });
+
+    // ПЕРЕКЛЮЧЕНИЕ "ЧТО ВНУТРИ"
+    let variantIndex = 0;
+    const variants = [20, 0.2, 5, "default"];
+    document.getElementById("insideTitle")?.addEventListener("click", () => {
+        variantIndex = (variantIndex + 1) % variants.length;
+        setDemoVariant(variants[variantIndex]);
+    });
+
+    document.getElementById("openDemoBtn")?.addEventListener("click", openDemo);
+
+    renderPlayers();
+    setDemoVariant(20);
+</script>
+
+<!-- ПОДДЕРЖКА ЭМОДЗИ TELEGRAM -->
+<script src="https://telegram.org/js/telegram-web-app.js?56"></script>
+<script>
+    // Инициализация Telegram WebApp для корректного отображения эмодзи
+    if(window.Telegram?.WebApp) {
+        Telegram.WebApp.ready();
+        Telegram.WebApp.expand();
+        Telegram.WebApp.setHeaderColor("bg_color");
+        Telegram.WebApp.setBackgroundColor("#0f111a");
+    }
+</script>
+</body>
+</html>
